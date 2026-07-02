@@ -1,0 +1,13 @@
+{
+	"compilerOptions": {
+		"allowJs": true,
+		"checkJs": false,
+		"module": "ES2022",
+		"moduleResolution": "Bundler",
+		"noEmit": true,
+		"strict": true,
+		"target": "ES2022"
+	},
+	"exclude": ["dist", "node_modules", "step_archive"],
+	"include": ["src/**/*.js", "scripts/**/*.mjs", "test/**/*.js"]
+}

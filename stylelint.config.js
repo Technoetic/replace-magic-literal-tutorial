@@ -1,0 +1,7 @@
+export default {
+	extends: ["stylelint-config-standard"],
+	rules: {
+		"custom-property-empty-line-before": null,
+		"selector-class-pattern": null,
+	},
+};

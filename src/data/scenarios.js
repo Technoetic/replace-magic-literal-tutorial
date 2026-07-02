@@ -1,0 +1,276 @@
+// @MX:NOTE Step104 source traceability marker for TRUST 5.
+export const scenarios = Object.freeze([
+	{
+		id: "payment-pass",
+		displayTitle: "동네 멤버십 결제",
+		shortTitle: "결제",
+		appContext: "payment",
+		sceneLead: "가격, 세금, 안내 배지가 한 화면에 섞여 있습니다.",
+		userGoal:
+			"정체를 잃은 값에 이름표를 붙여 결제 화면을 안심 상태로 만드세요.",
+		tokens: [
+			{
+				id: "pay-price",
+				displayValue: "9.99",
+				role: "monthlyPrice",
+				context: "멤버십 카드의 매달 결제 금액",
+				shape: "coin",
+				a11yLabel: "정체가 흐린 가격 값 9.99",
+			},
+			{
+				id: "pay-tax",
+				displayValue: "0.13",
+				role: "localTaxRate",
+				context: "결제 합계 옆의 지역 세금 비율",
+				shape: "ring",
+				a11yLabel: "정체가 흐린 세금 값 0.13",
+			},
+			{
+				id: "pay-free",
+				displayValue: "FREE",
+				role: "visibleBadgeCopy",
+				context: "사람에게 그대로 보이는 체험 배지",
+				shape: "tag",
+				a11yLabel: "그대로 보여도 되는 무료 배지 문구",
+				exception: {
+					reasons: ["visible-copy"],
+					message:
+						"사람에게 직접 보이는 짧은 배지는 그대로 두는 편이 더 자연스럽습니다.",
+				},
+			},
+		],
+		labels: [
+			{
+				id: "label-monthly-price",
+				displayLabel: "월 멤버십 가격",
+				targetRole: "monthlyPrice",
+				iconName: "coin",
+				description: "결제 금액이라는 의도가 드러납니다.",
+			},
+			{
+				id: "label-local-tax",
+				displayLabel: "지역 세금 비율",
+				targetRole: "localTaxRate",
+				iconName: "ring",
+				description: "비율 값이 어디에 쓰이는지 분명해집니다.",
+			},
+			{
+				id: "label-delivery-fee",
+				displayLabel: "배달 수수료",
+				targetRole: "deliveryFee",
+				iconName: "route",
+				description: "비슷해 보여도 이 화면의 역할과 맞지 않습니다.",
+			},
+		],
+		exceptionReasons: [
+			{
+				id: "visible-copy",
+				displayLabel: "화면 문구로 그대로 두기",
+				description: "사람이 읽는 짧은 배지는 이름표 대신 그대로 둡니다.",
+			},
+		],
+		hints: [
+			"금액처럼 보이는 값과 비율처럼 보이는 값을 먼저 분리해 보세요.",
+			"사람에게 그대로 보이는 짧은 배지는 예외가 될 수 있습니다.",
+		],
+	},
+	{
+		id: "notification-rhythm",
+		displayTitle: "메신저 알림 조절",
+		shortTitle: "알림",
+		appContext: "notification",
+		sceneLead: "같은 30이지만 기다림, 보관, 강도가 서로 다릅니다.",
+		userGoal:
+			"같은 숫자라도 역할이 다르면 서로 다른 이름이 필요함을 확인하세요.",
+		tokens: [
+			{
+				id: "noti-snooze",
+				displayValue: "30",
+				role: "snoozeMinutes",
+				context: "새 메시지를 잠시 미루는 시간",
+				shape: "bell",
+				a11yLabel: "알림 미루기 시간 30",
+			},
+			{
+				id: "noti-retention",
+				displayValue: "30",
+				role: "historyDays",
+				context: "지난 알림을 보관하는 기간",
+				shape: "stack",
+				a11yLabel: "알림 기록 보관 기간 30",
+			},
+			{
+				id: "noti-volume",
+				displayValue: "30",
+				role: "volumePercent",
+				context: "방해받지 않도록 낮춘 알림 소리 강도",
+				shape: "wave",
+				a11yLabel: "알림 소리 강도 30",
+			},
+		],
+		labels: [
+			{
+				id: "label-snooze-minutes",
+				displayLabel: "알림 미루기 시간",
+				targetRole: "snoozeMinutes",
+				iconName: "bell",
+				description: "기다리는 길이를 나타내는 이름입니다.",
+			},
+			{
+				id: "label-history-days",
+				displayLabel: "기록 보관 기간",
+				targetRole: "historyDays",
+				iconName: "stack",
+				description: "보관 정책의 의미가 살아납니다.",
+			},
+			{
+				id: "label-volume-percent",
+				displayLabel: "알림 소리 강도",
+				targetRole: "volumePercent",
+				iconName: "wave",
+				description: "같은 30도 소리 크기라는 뜻을 얻습니다.",
+			},
+		],
+		exceptionReasons: [],
+		hints: [
+			"같은 숫자라도 어디에 놓였는지 먼저 살펴보세요.",
+			"세 값은 서로 대신할 수 없으니 이름도 셋이어야 합니다.",
+		],
+	},
+	{
+		id: "map-saved-places",
+		displayTitle: "지도 저장 장소",
+		shortTitle: "지도",
+		appContext: "map",
+		sceneLead: "장소 이름, 거리 범위, 저장 묶음이 같은 화면에 있습니다.",
+		userGoal: "지도 앱처럼 익숙한 분류 이름을 붙여 값의 역할을 살리세요.",
+		tokens: [
+			{
+				id: "map-home",
+				displayValue: "HOME",
+				role: "homePlaceLabel",
+				context: "사용자가 저장한 집 장소",
+				shape: "pin",
+				a11yLabel: "집 장소를 가리키는 HOME",
+			},
+			{
+				id: "map-radius",
+				displayValue: "500",
+				role: "nearbyRadiusMeters",
+				context: "주변 장소를 보여주는 거리 범위",
+				shape: "circle",
+				a11yLabel: "주변 거리 범위 500",
+			},
+			{
+				id: "map-starred",
+				displayValue: "STARRED",
+				role: "savedListName",
+				context: "중요 장소를 모아 둔 저장 목록",
+				shape: "star",
+				a11yLabel: "중요 저장 목록 STARRED",
+			},
+		],
+		labels: [
+			{
+				id: "label-home-place",
+				displayLabel: "집 장소 이름",
+				targetRole: "homePlaceLabel",
+				iconName: "pin",
+				description: "장소의 성격이 드러납니다.",
+			},
+			{
+				id: "label-nearby-radius",
+				displayLabel: "주변 검색 거리",
+				targetRole: "nearbyRadiusMeters",
+				iconName: "circle",
+				description: "거리가 탐색 범위라는 뜻을 얻습니다.",
+			},
+			{
+				id: "label-saved-list",
+				displayLabel: "중요 장소 목록",
+				targetRole: "savedListName",
+				iconName: "star",
+				description: "저장 묶음의 역할이 분명해집니다.",
+			},
+		],
+		exceptionReasons: [],
+		hints: [
+			"지도 화면에서는 장소, 거리, 묶음을 서로 나눠 보세요.",
+			"이름표는 값이 바뀌어도 의도를 붙잡아 주는 손잡이입니다.",
+		],
+	},
+	{
+		id: "playlist-mix",
+		displayTitle: "음악 믹스 만들기",
+		shortTitle: "음악",
+		appContext: "playlist",
+		sceneLead: "미리듣기 시간, 분위기, 반복 횟수가 섞인 플레이리스트입니다.",
+		userGoal: "플레이리스트 설정값을 이름표로 정리하고 완성 흐름을 확인하세요.",
+		tokens: [
+			{
+				id: "music-preview",
+				displayValue: "20",
+				role: "previewSeconds",
+				context: "곡을 미리 들려주는 시간",
+				shape: "bar",
+				a11yLabel: "미리듣기 시간 20",
+			},
+			{
+				id: "music-mood",
+				displayValue: "DANCE",
+				role: "moodTagCopy",
+				context: "사람이 직접 고르는 분위기 태그",
+				shape: "tag",
+				a11yLabel: "댄스 분위기 태그 DANCE",
+				exception: {
+					reasons: ["visible-copy"],
+					message:
+						"사람이 고르는 짧은 태그는 화면 문구로 남겨도 이해가 빠릅니다.",
+				},
+			},
+			{
+				id: "music-repeat",
+				displayValue: "3",
+				role: "repeatCount",
+				context: "추천 믹스를 다시 섞는 횟수",
+				shape: "loop",
+				a11yLabel: "믹스 반복 횟수 3",
+			},
+		],
+		labels: [
+			{
+				id: "label-preview-seconds",
+				displayLabel: "미리듣기 시간",
+				targetRole: "previewSeconds",
+				iconName: "bar",
+				description: "시간 값의 쓰임이 분명해집니다.",
+			},
+			{
+				id: "label-repeat-count",
+				displayLabel: "믹스 반복 횟수",
+				targetRole: "repeatCount",
+				iconName: "loop",
+				description: "반복되는 행동의 횟수임을 보여 줍니다.",
+			},
+			{
+				id: "label-track-limit",
+				displayLabel: "목록 노래 수",
+				targetRole: "trackLimit",
+				iconName: "stack",
+				description: "이 화면에서는 맞지 않는 이름입니다.",
+			},
+		],
+		exceptionReasons: [
+			{
+				id: "visible-copy",
+				displayLabel: "선택 태그로 그대로 두기",
+				description:
+					"사람이 고르는 짧은 태그는 이름표보다 그대로 읽히는 편이 낫습니다.",
+			},
+		],
+		hints: [
+			"시간과 횟수는 닮아 보여도 바뀌는 방식이 다릅니다.",
+			"사람이 고르는 분위기 태그는 예외로 처리해도 좋습니다.",
+		],
+	},
+]);
